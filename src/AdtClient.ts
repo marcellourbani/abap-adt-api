@@ -1088,7 +1088,9 @@ export class ADTClient {
   ) {
     return abapDocumentation(this.h, objectUri, body, line, column, language)
   }
-  public resolveRoute(discovery: AdtDiscoveryResult[]) {
+  public resolveRoute(
+    discovery: AdtDiscoveryResult[]
+  ): KeywordDocuRoute | undefined {
     return resolveRoute(this.h, discovery)
   }
   public async searchKeywordDocu(

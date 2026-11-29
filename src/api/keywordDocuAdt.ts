@@ -25,7 +25,10 @@ const errorStatus = (error: unknown) => {
   if ((error as any)?.kind === "http") return (error as any).status
 }
 
-export function resolveRoute(client: AdtHTTP, discovery: AdtDiscoveryResult[]) {
+export function resolveRoute(
+  client: AdtHTTP,
+  discovery: AdtDiscoveryResult[]
+): KeywordDocuRoute | undefined {
   for (const workspace of discovery) {
     for (const collection of workspace.collection) {
       const queryLink = collection.templateLinks.find(
@@ -55,7 +58,7 @@ export function resolveRoute(client: AdtHTTP, discovery: AdtDiscoveryResult[]) {
           url.hostname.toLowerCase() === base.hostname.toLowerCase() &&
           url.pathname === LEGACY_DOCU_PATH
         )
-          return { kind: "legacy", url: url.toString() } as const
+          return { kind: "legacy", url: url.toString() }
       } catch {
         continue
       }

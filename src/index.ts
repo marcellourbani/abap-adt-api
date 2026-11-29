@@ -253,6 +253,8 @@ export {
   isDebugListenerError,
   isDebuggee,
   isDebuggerBreakpoint,
+  KeywordDocuRoute,
+  KeywordDocuVersion,
   objectPath,
   parentTypeId,
   parseServiceBinding,
