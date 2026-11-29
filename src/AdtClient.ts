@@ -47,6 +47,7 @@ import {
   DdicElement,
   DdicObjectReference,
   ddicRepositoryAccess,
+  DdicRepositoryAccessOptions,
   DebugAttach,
   DebugBreakpoint,
   DebugBreakpointError,
@@ -88,6 +89,7 @@ import {
   externalRepoInfo,
   Feed,
   feeds,
+  feedEntries,
   findDefinition,
   findObjectPath,
   fixEdits,
@@ -227,6 +229,7 @@ import {
   objectRelationReferences,
   objectRelationSets,
   ObjectRelationReference,
+  atcVariants,
   atcExemptProposal,
   isProposalMessage,
   atcContactUri,
@@ -1177,8 +1180,11 @@ export class ADTClient {
     )
   }
 
-  public ddicRepositoryAccess(path: string | string[]) {
-    return ddicRepositoryAccess(this.h, path)
+  public ddicRepositoryAccess(
+    path: string | string[],
+    options?: DdicRepositoryAccessOptions
+  ) {
+    return ddicRepositoryAccess(this.h, path, options)
   }
 
   public publishServiceBinding(name: string, version: string) {
@@ -1210,6 +1216,14 @@ export class ADTClient {
 
   public feeds() {
     return feeds(this.h)
+  }
+
+  /**
+   * Reads the entries of any ADT feed, like the ones listed by feeds()
+   * @param query optional filter, sent as $query
+   */
+  public feedEntries(feedUrl: string, query?: string) {
+    return feedEntries(this.h, feedUrl, query)
   }
 
   public dumps(query?: string) {
@@ -1619,6 +1633,15 @@ export class ADTClient {
     return atcUsers(this.h)
   }
 
+  /**
+   * Lists the ATC check variants of the system
+   * @param query name pattern, supports * wildcards
+   * @param maxItems maximum number of variants returned by the server
+   */
+  public atcVariants(query?: string, maxItems?: number) {
+    return atcVariants(this.h, query, maxItems)
+  }
+
   /** Objects related to the given one, see ObjectRelationContexts for the context ids */
   public objectRelationNetwork(
     object: ObjectRelationReference,
@@ -1628,7 +1651,10 @@ export class ADTClient {
     return objectRelationNetwork(this.h, object, context, desiredContexts)
   }
 
-  public objectRelationComponents(object: ObjectRelationReference, context?: string) {
+  public objectRelationComponents(
+    object: ObjectRelationReference,
+    context?: string
+  ) {
     return objectRelationComponents(this.h, object, context)
   }
 
@@ -1642,7 +1668,10 @@ export class ADTClient {
   }
 
   /** Relations between two objects, compared as object sets */
-  public objectRelationSets(left: ObjectRelationReference, right: ObjectRelationReference) {
+  public objectRelationSets(
+    left: ObjectRelationReference,
+    right: ObjectRelationReference
+  ) {
     return objectRelationSets(this.h, left, right)
   }
 
