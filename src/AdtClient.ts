@@ -10,6 +10,11 @@ import {
 import {
   AbapClassStructure,
   abapDocumentation,
+  getKeywordDocuTopic,
+  KeywordDocuRoute,
+  KeywordDocuVersion,
+  resolveRoute,
+  searchKeywordDocu,
   AbapObjectStructure,
   activate,
   ActivationResult,
@@ -1083,6 +1088,45 @@ export class ADTClient {
   ) {
     return abapDocumentation(this.h, objectUri, body, line, column, language)
   }
+  public resolveRoute(discovery: AdtDiscoveryResult[]) {
+    return resolveRoute(this.h, discovery)
+  }
+  public async searchKeywordDocu(
+    route: KeywordDocuRoute,
+    query: string,
+    language: string,
+    version: KeywordDocuVersion,
+    clientNumber?: string
+  ): Promise<string> {
+    return searchKeywordDocu(
+      this.h,
+      route,
+      query,
+      language,
+      version,
+      clientNumber
+    )
+  }
+
+  public async getKeywordDocuTopic(
+    route: KeywordDocuRoute,
+    topicId: string,
+    language: string,
+    version: KeywordDocuVersion,
+    searchKeyword?: string,
+    clientNumber?: string
+  ): Promise<string> {
+    return getKeywordDocuTopic(
+      this.h,
+      route,
+      topicId,
+      language,
+      version,
+      searchKeyword,
+      clientNumber
+    )
+  }
+
   public packageSearchHelp(type: PackageValueHelpType, name = "*") {
     return packageSearchHelp(this.h, type, name)
   }
