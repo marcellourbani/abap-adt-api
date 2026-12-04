@@ -112,6 +112,9 @@ import {
   gitRepos,
   GitStaging,
   HierarchyNode,
+  icfRequest,
+  IcfRequestOptions,
+  IcfResponse,
   InactiveObject,
   InactiveObjectRecord,
   inactiveObjects,
@@ -314,6 +317,15 @@ export class ADTClient {
 
   public get httpClient() {
     return this.h
+  }
+
+  /**
+   * Request to a service of the ADT system other than ADT itself, sent with
+   * this client's session. Every answer resolves to `{ status, body }`, only
+   * authentication and session failures reject (see icfRequest)
+   */
+  public icfRequest(url: string, options?: IcfRequestOptions) {
+    return icfRequest(this.h, url, options)
   }
 
   public static mainInclude(
